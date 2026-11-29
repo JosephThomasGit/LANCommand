@@ -1,4 +1,4 @@
-LANCommand
+LANCommand - UNTESTED AT THE MOMENT USE WITH CARE
 
 Self-hosted home-lab server inventory and SSH access portal.
 
