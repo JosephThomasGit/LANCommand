@@ -1,0 +1,38 @@
+
+services:
+  lancommand:
+    container_name: lancommand
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+
+    restart: unless-stopped
+
+    ports:
+      - "${LAN_BIND_IP}:8765:8000"
+
+    environment:
+      SECRET_KEY: "${SECRET_KEY}"
+      ADMIN_PASSWORD_HASH: "${ADMIN_PASSWORD_HASH}"
+
+    volumes:
+      - ./config/servers.json:/app/config/servers.json:ro
+
+    read_only: true
+
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    networks:
+      - lancommand_internal
+
+networks:
+  lancommand_internal:
+    driver: bridge
+    internal: true
