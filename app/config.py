@@ -1,0 +1,16 @@
+
+import os
+
+
+class Config:
+    SECRET_KEY = os.environ["SECRET_KEY"]
+
+    ADMIN_PASSWORD_HASH = os.environ["ADMIN_PASSWORD_HASH"]
+
+    SESSION_COOKIE_HTTPONLY = True
+    SESSION_COOKIE_SECURE = True
+    SESSION_COOKIE_SAMESITE = "Strict"
+
+    PERMANENT_SESSION_LIFETIME = 1800
+
+    MAX_CONTENT_LENGTH = 4096
