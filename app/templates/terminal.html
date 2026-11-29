@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LANCommand Terminal</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="terminal">
+
+        <div class="terminal-header">
+            <h2>LANCOMMAND v1.0</h2>
+            <span>AUTHENTICATED</span>
+        </div>
+
+        <p>Welcome to your home lab.</p>
+        <p>Press ENTER to display available servers.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="error">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="server-list">
+            {% for server in servers %}
+                <p>
+                    [{{ loop.index }}]
+                    {{ server.name }}
+                    &nbsp; {{ server.ip }}
+                </p>
+            {% else %}
+                <p>No servers configured.</p>
+            {% endfor %}
+        </div>
+
+        <form method="POST" autocomplete="off">
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <label for="selection">Select server number:</label>
+
+            <input
+                id="selection"
+                name="selection"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                autofocus
+                placeholder="Enter selection"
+            >
+
+            <button type="submit">CONNECT</button>
+        </form>
+
+        {% if selected %}
+            <div class="connection">
+                <h3>Selected server</h3>
+
+                <p>{{ selected.name }}</p>
+                <p>{{ selected.ip }}</p>
+
+                <p>SSH command:</p>
+
+                <code>{{ ssh_command }}</code>
+
+                <p>
+                    Run this command from an authorized
+                    computer with your SSH key configured.
+                </p>
+            </div>
+        {% endif %}
+
+        <form method="POST" action="/logout">
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <button type="submit">LOGOUT</button>
+        </form>
+
+    </div>
+</body>
+</html>
